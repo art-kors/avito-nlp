@@ -1,0 +1,23 @@
+[project]
+name = "avito-nlp-experiments"
+version = "0.1.0"
+description = "BERT candidate selection experiments for Avito buyer prices"
+requires-python = ">=3.12,<3.14"
+dependencies = [
+    "torch>=2.5,<3",
+    "transformers>=5.24.1",
+    "numpy>=1.26,<3",
+    "ipykernel>=6.29",
+    "jupyterlab>=4.3",
+    "nbformat>=5.10",
+]
+
+# CPU wheels keep the local environment small. For CUDA training, replace this
+# index with the PyTorch index matching the target machine, then run uv lock.
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cpu" }
