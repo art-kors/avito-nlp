@@ -1,0 +1,11 @@
+{
+  "id": "thisisn0mad/avito-nlp-bert-text",
+  "title": "Avito NLP BERT Text",
+  "code_file": "main.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": true,
+  "dataset_sources": ["thisisn0mad/avito-nlp-bert"]
+}

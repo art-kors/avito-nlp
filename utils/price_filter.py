@@ -3,7 +3,7 @@
 Модуль не зависит от pandas/numpy и работает на стандартной библиотеке.
 Основная точка входа:
 
-    from price_filter import predict_row, predict_payload
+    from utils.price_filter import predict_row, predict_payload
 
     answer = predict_row({"payload": payload, "vertical": "Goods"})
 

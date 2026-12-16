@@ -18,7 +18,7 @@ from dataclasses import asdict, dataclass, replace
 from pathlib import Path
 from typing import Any
 
-from price_filter import (
+from .price_filter import (
     NONE, candidate_value, extract_candidates, parse_payload, predict_row,
     score_candidate,
 )

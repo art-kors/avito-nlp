@@ -2,39 +2,29 @@
 
 Решение извлекает из диалога максимальную цену, которую покупатель сам назвал приемлемой. Для каждого чата выбирается одна из найденных покупателем цен или `NONE`.
 
-## Запуск
+## Запуск на Kaggle
 
-Нужны Python 3.12 и доступ к Kaggle CLI. Выполняйте команды из корня репозитория:
+Сначала запушьте изменения в GitHub: Kaggle загрузит `utils/` из публичного `art-kors/avito-nlp`, из ветки по умолчанию на момент запуска. Затем из корня репозитория, с настроенным доступом к Kaggle CLI:
+
+```bash
+uvx --with six kaggle@2.2.5 kernels push -p .
+```
+
+Команда загрузит `main.ipynb` и запустит приватный ноутбук. `kernel-metadata.json` уже включает GPU и Internet и подключает датасет `thisisn0mad/avito-nlp-bert`. Если запускаете под другим аккаунтом, поменяйте владельца в поле `id` и убедитесь, что у аккаунта есть доступ к датасету. Готовый `answer.csv` скачайте из вкладки **Output** (`/kaggle/working/answer.csv`).
+
+Через браузер можно загрузить `main.ipynb`, подключить тот же датасет через **Add Input**, включить Internet и GPU и нажать **Save Version → Save & Run All**. Отдельно загружать `.py` не нужно.
+
+## Запуск локально
 
 ```bash
 uv sync
 ./download_dataset.sh
-uv run jupyter lab kaggle-simulation/main.ipynb
+uv run jupyter lab main.ipynb
 ```
 
-`download_dataset.sh` скачивает исходные файлы в `kaggle/input/`. Датасет и переписки не хранятся в репозитории. Для скачивания нужны Kaggle credentials и интернет; при первом запуске ноутбуку также нужен доступ к Hugging Face для загрузки `MTSAIR/RuModernBertBaseTripleMerge`.
+Для скачивания нужны учётные данные Kaggle. Если исходники уже есть, просто положите `train.csv`, `val.csv` и `test.csv` в `dataset/`. Модули находятся в `utils/`; CSV и переписки в Git не попадают. Для первой загрузки RuModernBERT нужен доступ к Hugging Face. Локальное окружение по умолчанию использует CPU, поэтому обучение может занять много времени.
 
-В Jupyter выполните ячейки `main.ipynb` последовательно. По умолчанию ноутбук:
-
-1. проверяет данные и разделяет train на train/dev без пересечения связанных диалогов;
-2. строит кандидатов цен правилами;
-3. обучает `bert_text`;
-4. проверяет модель на `val.csv`;
-5. создаёт submission для `test.csv`.
-
-Результат появится примерно здесь:
-
-```text
-kaggle/working/artifacts_optimized/rumodernbert_triple_merge/bert_text/answer_bert.csv
-```
-
-Перед отправкой переименуйте или скопируйте его в корень проекта:
-
-```bash
-cp kaggle/working/artifacts_optimized/rumodernbert_triple_merge/bert_text/answer_bert.csv answer.csv
-```
-
-`answer.csv` должен иметь UTF-8, заголовок `chat_id,target_price`, по одной строке на каждый `chat_id` из `test.csv`. Цена сохраняется ровно в исходном виде; если цены нет, записывается `NONE`.
+Выполните все ячейки: ноутбук обучит `bert_text`, проверит её на `val.csv` и сохранит `answer.csv` в корне проекта. Экспорт не перезаписывает существующий файл. В CSV одна строка на каждый `chat_id` из `test.csv`; цена записана точно как в переписке, либо `NONE`.
 
 ## Как получили решение
 
@@ -58,7 +48,7 @@ cp kaggle/working/artifacts_optimized/rumodernbert_triple_merge/bert_text/answer
 - контрольную оценку выбранной по dev модели на `val.csv`;
 - наличие кандидатов, количество строк и уникальность `chat_id` в итоговом CSV.
 
-Отчёты сохраняются в `kaggle/working/artifacts_optimized/rumodernbert_triple_merge/`.
+Отчёты сохраняются в `artifacts/` (на Kaggle — `/kaggle/working/artifacts/`).
 
 Пример ошибки, повлиявшей на решение: ответ `12500` нельзя считать правильным для эталона `12,5к` — проверка требует посимвольного совпадения. Поэтому модель выбирает и экспортирует исходную строку-кандидат (`12,5к`, `13 тысяч` и т. п.), а не преобразует цену в число. Аналогично, цена продавца не должна становиться ответом покупателя.
 
