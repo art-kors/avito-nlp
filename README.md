@@ -4,7 +4,9 @@
 
 ## Запуск на Kaggle
 
-Сначала запушьте изменения в GitHub: Kaggle загрузит `utils/` из публичного `art-kors/avito-nlp`, из ветки по умолчанию на момент запуска. Затем из корня репозитория, с настроенным доступом к Kaggle CLI:
+Убедитесь, что <https://github.com/art-kors/avito-nlp> открывается без входа в GitHub и в ветке по умолчанию есть актуальный `utils/`. Ноутбук делает `git clone --depth 1` публичного репозитория; токен GitHub и архив не нужны. CSV берутся из Kaggle-датасета.
+
+Затем из корня репозитория, с настроенным доступом к Kaggle CLI:
 
 ```bash
 uvx --with six kaggle@2.2.5 kernels push -p .
@@ -12,7 +14,7 @@ uvx --with six kaggle@2.2.5 kernels push -p .
 
 Команда загрузит `main.ipynb` и запустит приватный ноутбук. `kernel-metadata.json` уже включает GPU и Internet и подключает датасет `thisisn0mad/avito-nlp-bert`. Если запускаете под другим аккаунтом, поменяйте владельца в поле `id` и убедитесь, что у аккаунта есть доступ к датасету. Готовый `answer.csv` скачайте из вкладки **Output** (`/kaggle/working/answer.csv`).
 
-Через браузер можно загрузить `main.ipynb`, подключить тот же датасет через **Add Input**, включить Internet и GPU и нажать **Save Version → Save & Run All**. Отдельно загружать `.py` не нужно.
+Через браузер можно загрузить `main.ipynb`, подключить датасет через **Add Input**, включить Internet и GPU и нажать **Save Version → Save & Run All**. Internet нужен для доступа к GitHub, Hugging Face и установки зависимостей.
 
 ## Запуск локально
 
